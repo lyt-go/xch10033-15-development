@@ -1,6 +1,6 @@
 import { request } from './client'
 import { moduleMeta } from '@/data/modules'
-import type { ActionResult, EntryRow, OverviewResult, PageResult } from '@/data/types'
+import type { ActionResult, EntryRow, OverviewResult, PageResult, SealBatch, SealCredential } from '@/data/types'
 
 export { moduleMeta }
 
@@ -66,5 +66,52 @@ export async function downloadEntries(
 export async function loadOverview(): Promise<OverviewResult> {
   const response = await request('/api/overview')
   if (!response.ok) throw new Error('运营概览读取失败')
+  return await response.json()
+}
+
+export async function sealWells(
+  wellRefs: (string | number)[],
+  requestKey: string,
+  extra: Record<string, unknown> = {},
+): Promise<ActionResult & { entry?: SealBatch | null }> {
+  const response = await request('/api/monitor_well/seal-batch', {
+    method: 'POST',
+    body: JSON.stringify({ well_refs: wellRefs, request_key: requestKey, ...extra }),
+  })
+  return await response.json()
+}
+
+export async function listSealBatches(): Promise<{ items: SealBatch[]; total: number }> {
+  const response = await request('/api/monitor_well/seal-batches')
+  if (!response.ok) throw new Error('批次封堵联读取失败')
+  return await response.json()
+}
+
+export async function listSealCredentials(well?: string): Promise<{ items: SealCredential[]; total: number }> {
+  const query = well ? `?well=${encodeURIComponent(well)}` : ''
+  const response = await request(`/api/monitor_well/seal-credentials${query}`)
+  if (!response.ok) throw new Error('封堵凭据读取失败')
+  return await response.json()
+}
+
+export async function submitSample(
+  entryId: number,
+  laboratory?: string,
+): Promise<ActionResult & { entry?: EntryRow | null }> {
+  const response = await request(`/api/groundwater_test/${entryId}/submit`, {
+    method: 'POST',
+    body: JSON.stringify({ laboratory }),
+  })
+  return await response.json()
+}
+
+export async function returnSample(
+  entryId: number,
+  remark?: string,
+): Promise<ActionResult & { entry?: EntryRow | null }> {
+  const response = await request(`/api/groundwater_test/${entryId}/return`, {
+    method: 'POST',
+    body: JSON.stringify({ remark }),
+  })
   return await response.json()
 }

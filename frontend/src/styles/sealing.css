@@ -1,0 +1,111 @@
+/* 批次封堵联办理台：监测井批选封堵、在途样本处置核对、凭据查回。 */
+.batch-seal-panel {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  padding: 14px 16px;
+  margin-bottom: 15px;
+}
+.batch-seal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.batch-seal-head h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+.batch-seal-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.batch-seal-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.well-check-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.well-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.well-check:has(input:checked) {
+  border-color: var(--brand);
+  background: #f1f6ee;
+}
+.well-check small {
+  color: var(--muted);
+}
+.batch-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.batch-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.batch-fields input {
+  font: inherit;
+  border: 1px solid #9eafa4;
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+.seal-result {
+  margin-top: 12px;
+  border-top: 1px dashed var(--border);
+  padding-top: 10px;
+}
+.seal-result h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+.credential-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  background: #fbfcfb;
+}
+.credential-card .cred-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-weight: 600;
+}
+.credential-card .cred-tag {
+  font-weight: 400;
+  color: var(--muted);
+}
+.credential-card .cred-samples {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  color: #344e40;
+}
+.credential-card .cred-samples li {
+  margin-bottom: 3px;
+}
+.sample-verify {
+  display: flex;
+  gap: 6px;
+}

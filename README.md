@@ -16,7 +16,9 @@
 │   └── vite.config.ts        dev server 配置（open: false）
 ├── backend/                  FastAPI（Python） 后端
 │   ├── app/routers/resource.py  通用查询/导出/登记/动作接口
+│   ├── app/routers/sealing.py   批次封堵联、外业回传、实验室送检处置
 │   ├── app/services/<key>.py    每个模块独立领域逻辑
+│   ├── app/services/sealing.py  封堵联与封堵凭据的办理规则
 │   ├── app/services/base.py     共享服务骨架
 │   └── app/store.py          内存数据仓库与示例数据
 ├── .gitignore
@@ -60,14 +62,28 @@ npm run dev
 | 效果评估 | `effect_assess` | 评估报告 | 关联方案、评估指标、修复前值 |
 | 管控措施 | `control_measure` | 管控档案 | 关联地块、管控类型、管控范围 |
 | 监测井管理 | `monitor_well` | 监测井档案 | 井位编号、关联地块、井深 |
-| 地下水检测 | `groundwater_test` | 地下水数据 | 关联监测井、检测项目、检出值 |
-| 农用地安全 | `agriculture_safe` | 安全利用 | 关联地块、农作物、超标元素 |
+| 地下水检测 | `groundwater_test` | 地下水数据 | 关联监测井、检测项目、检出值 || 农用地安全 | `agriculture_safe` | 安全利用 | 关联地块、农作物、超标元素 |
 | 技术评审 | `tech_review` | 评审档案 | 评审项目、评审专家、评审意见 |
 | 企业监管 | `enterprise_super` | 监管档案 | 企业名称、所属行业、监管地块 |
 | 信息公开 | `public_disclose` | 公开档案 | 公开事项、公开内容、公开渠道 |
 | 数据汇总 | `data_summary` | 汇总报表 | 汇总范围、时间周期、详查地块 |
 | 质量控制 | `quality_control` | 质控记录 | 质控项目、质控措施、平行样 |
 | 技术培训 | `training_record` | 培训记录 | 培训主题、培训对象、培训讲师 |
+
+## 批次封堵联
+
+监测井管理支持批选多口井一起封堵，不再逐口办理：
+
+- `POST /api/monitor_well/seal-batch`：一次批量请求落一张批次封堵联（`seal_batch`），
+  给每口井各签发一张封堵凭据（`seal_credential`），井档案与凭据在同一事务内更新。
+  请求可带 `samples`，把外业随封堵申请同时回传的取样信息一并登记为该井的在途样本。
+- 每口井只能有一项生效封堵；重投同一个 `request_key` 只返回原凭据，不重复签发。
+- 井内有在途样本（已采样未送检）时凭据结论为「待实验室核对原凭据」，没有则为「可以封堵」，
+  井可独立完成封堵。
+- 封堵生效后不能再发新的采样任务；外业对同一管的重试回传按样品编号沿用原记录，保留原井号与轮次。
+- `GET /api/monitor_well/seal-credentials?well=井位编号`：查回某口井的原凭据。
+- `POST /api/groundwater_test/{id}/submit`、`/return`：实验室办理送检前核对批次封堵联，
+  结论为可以送检或需要交回；两种处置都保留样本原井号与轮次，后续井档案封堵不改变物理归属。
 
 ## 约定
 

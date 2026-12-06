@@ -121,6 +121,7 @@ export const MODULES: ModuleMeta[] = [
     hold: null,
     actionTargets: {"建井登记": "已建井", "投入运行": "运行中", "废弃登记": "已废弃", "封堵登记": "已封堵"},
     metrics: ["井位总数", "运行中井位", "已废弃井位"],
+    batchSeal: true,
   },
   {
     key: "groundwater_test",
@@ -133,6 +134,7 @@ export const MODULES: ModuleMeta[] = [
     hold: null,
     actionTargets: {"安排采样": "已采样", "采样完成": "已检测", "检测录入": "达标", "判定结论": "超标"},
     metrics: ["采样总数", "达标井位", "超标井位"],
+    sampleVerification: true,
   },
   {
     key: "agriculture_safe",
